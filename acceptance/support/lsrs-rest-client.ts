@@ -5,7 +5,6 @@ import { UploadedFileUpdateAttributes } from "@app/core/model/uploaded-file";
 import { HealthResponse, InfoResponse } from "@app/web/model/actuator";
 import { DirectoryCreationRequestModel, FileListModel, FileModel } from "@app/web/model/files";
 import axios, { AxiosHeaders, AxiosRequestConfig, AxiosResponse } from "axios";
-import { expect } from "expect";
 import FormData from "form-data";
 
 /**

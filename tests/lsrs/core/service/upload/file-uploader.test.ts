@@ -1,7 +1,7 @@
 import ConfigurationProvider, { Acceptor, StorageConfig } from "@app/core/config/configuration-provider";
 import FileUploader from "@app/core/service/upload/file-uploader";
 import PathUtility from "@app/core/service/upload/path-utility";
-import { fileInput, initFSMocks, restoreFSMocks, uploadedFileCreateAttributes } from "@testdata/service";
+import { fileInput, restoreFSMocks, uploadedFileCreateAttributes } from "@testdata/service";
 import * as fs from "fs";
 import { vol } from "memfs";
 import sinon, { SinonStubbedInstance } from "sinon";
@@ -18,7 +18,6 @@ describe("Unit tests for FileUploader", () => {
         vol.fromNestedJSON({
             "/tmp/storage/images": {}
         });
-        initFSMocks();
 
         configurationProviderMock = sinon.createStubInstance(ConfigurationProvider);
         acceptor1Mock = sinon.createStubInstance(Acceptor);

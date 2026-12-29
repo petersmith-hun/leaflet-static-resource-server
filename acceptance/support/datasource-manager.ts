@@ -11,7 +11,9 @@ export default class DatasourceManager {
     private static readonly logger = new Logger<ILogObj>({
         name: "Cucumber | DatabaseManager",
         minLevel: LogLevel.debug,
-        hideLogPositionForProduction: true
+        stack: {
+            capture: "off"
+        }
     });
 
     private static readonly scripts = new Map<string, string>();

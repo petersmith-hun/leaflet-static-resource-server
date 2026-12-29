@@ -58,7 +58,7 @@ describe("Unit tests for FilesController", () => {
         it("should return list of uploaded files", async () => {
 
             // given
-            await fileManagementFacadeMock.retrieveStoredFileList.resolves([uploadedFile1, uploadedFile2]);
+            fileManagementFacadeMock.retrieveStoredFileList.resolves([uploadedFile1, uploadedFile2]);
 
             // when
             const result = await filesController.getUploadedFiles();
@@ -75,7 +75,7 @@ describe("Unit tests for FilesController", () => {
         it("should return empty file list if no file is uploaded", async () => {
 
             // given
-            await fileManagementFacadeMock.retrieveStoredFileList.resolves([]);
+            fileManagementFacadeMock.retrieveStoredFileList.resolves([]);
 
             // when
             const result = await filesController.getUploadedFiles();
@@ -92,7 +92,7 @@ describe("Unit tests for FilesController", () => {
         it("should retrieve contents of an uploaded file with its metadata passed in header", async () => {
 
             // given
-            await fileManagementFacadeMock.download.withArgs(fileIdentifier.pathUUID).resolves(downloadableFileWrapper);
+            fileManagementFacadeMock.download.withArgs(fileIdentifier.pathUUID).resolves(downloadableFileWrapper);
 
             // when
             const result = await filesController.download(fileIdentifier);
@@ -124,7 +124,7 @@ describe("Unit tests for FilesController", () => {
         it("should return details of an existing file", async () => {
 
             // given
-            await fileManagementFacadeMock.getCheckedMetaInfo.withArgs(fileIdentifier.pathUUID).resolves(uploadedFile1);
+            fileManagementFacadeMock.getCheckedMetaInfo.withArgs(fileIdentifier.pathUUID).resolves(uploadedFile1);
 
             // when
             const result = await filesController.getFileDetails(fileIdentifier);
@@ -139,7 +139,7 @@ describe("Unit tests for FilesController", () => {
         it("should throw error on missing file", async () => {
 
             // given
-            await fileManagementFacadeMock.getCheckedMetaInfo.withArgs(fileIdentifier.pathUUID).resolves(null);
+            fileManagementFacadeMock.getCheckedMetaInfo.withArgs(fileIdentifier.pathUUID).resolves(null);
 
             // when
             const failingCall = async () => await filesController.getFileDetails(fileIdentifier);

@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "../src/**/*",
+    "../acceptance/**/*"
+  ],
+  "compilerOptions": {
+    "rootDir": "../",
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vitest/globals"]
+  }
+}

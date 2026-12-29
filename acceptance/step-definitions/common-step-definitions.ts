@@ -6,7 +6,6 @@ import { HealthResponse } from "@app/web/model/actuator";
 import { HttpStatus } from "@app/web/model/common";
 import { After, AfterAll, BeforeAll, Then } from "@cucumber/cucumber";
 import { AxiosResponse } from "axios";
-import { expect } from "expect";
 
 // -- set up --
 BeforeAll({timeout: 10000}, async () => {

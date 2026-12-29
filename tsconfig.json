@@ -1,10 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es2016",
+    "types": ["node"],
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "outDir": "./dist",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "module": "commonjs",
-    "outDir": "./dist",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
@@ -12,38 +14,34 @@
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "removeComments": true,
-    "baseUrl": "./",
     "paths": {
       "@app/*": [
-        "src/lsrs/*"
+        "./src/lsrs/*.ts",
+        "./src/lsrs/*/index.ts"
       ],
       "@package": [
-        "package.json"
+        "./package.json"
       ],
       "@build-time": [
-        "build-time.json"
+        "./build-time.json"
       ],
       "@acceptance/*": [
-        "acceptance/*"
+        "./acceptance/*.ts"
       ],
       "@testdata/dao": [
-        "tests/lsrs/core/dao/uploaded-file-dao.testdata"
+        "./tests/lsrs/core/dao/uploaded-file-dao.testdata.ts"
       ],
       "@testdata/service": [
-        "tests/lsrs/core/service/service.testdata"
+        "./tests/lsrs/core/service/service.testdata.ts"
       ],
       "@testdata/web": [
-        "tests/lsrs/web/web.testdata"
+        "./tests/lsrs/web/web.testdata.ts"
       ]
     }
   },
-  "ts-node": {
-    "require": [
-      "tsconfig-paths/register"
-    ]
-  },
-  "exclude": [
-    "./tests",
-    "./acceptance"
+  "include": [
+    "src/**/*",
+    "package.json",
+    "build-time.json"
   ]
 }

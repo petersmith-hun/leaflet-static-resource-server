@@ -120,19 +120,19 @@ export const browseRequestRoot: BrowseRequest = new BrowseRequest({
 
 export const browseRequestImages: BrowseRequest = new BrowseRequest({
     params: {
-        path: "images"
+        path: ["images"]
     }
 } as unknown as Request);
 
 export const browseRequestImagesSub1: BrowseRequest = new BrowseRequest({
     params: {
-        path: "images/sub1"
+        path: ["images", "sub1"]
     }
 } as unknown as Request);
 
 export const browseRequestImagesDeepSub: BrowseRequest = new BrowseRequest({
     params: {
-        path: "images/sub1/deep1"
+        path: ["images", "sub1", "deep1"]
     }
 } as unknown as Request);
 

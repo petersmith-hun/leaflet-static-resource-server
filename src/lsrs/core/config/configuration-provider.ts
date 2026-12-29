@@ -1,7 +1,7 @@
 import { FileInput, MIMEType } from "@app/core/model/file-input";
 import config from "config";
-import { buildTime } from "@build-time";
-import { version } from "@package";
+import buildTime from "@build-time" with { type: "json" };
+import packageJson from "@package" with { type: "json" };
 
 type MapValue = string | number | boolean | object | undefined;
 type MapNode = Map<string, MapValue> | undefined;
@@ -176,8 +176,8 @@ export class AppInfoConfig {
     constructor(parameters: MapNode) {
         this.appName = getValue(parameters, "appName");
         this.abbreviation = getValue(parameters, "abbreviation");
-        this.version = version;
-        this.buildTime = buildTime ?? new Date().toISOString();
+        this.version = packageJson.version;
+        this.buildTime = buildTime.buildTime ?? new Date().toISOString();
     }
 }
 

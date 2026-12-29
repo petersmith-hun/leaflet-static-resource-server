@@ -1,6 +1,6 @@
 default:
   requireModule:
-    - ts-node/register
+    - tsx/cjs
   paths:
     - acceptance/features/**/*.feature
   require:

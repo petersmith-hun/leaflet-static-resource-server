@@ -6,9 +6,7 @@ import {
     UploadedFileUpdateAttributes
 } from "@app/core/model/uploaded-file";
 import { uploadedFile1, uploadedFile2 } from "@testdata/dao";
-import fs from "fs";
-import { createFsFromVolume, IFs, vol } from "memfs";
-import sinon, { SinonStub } from "sinon";
+import { vol } from "memfs";
 
 export const fileBuffer: Buffer = Buffer.alloc(10, "*");
 
@@ -114,41 +112,6 @@ export const vfsBrowserOtherAcceptor: AcceptorInfo = {
 
 export const vfsBrowserAcceptors: AcceptorInfo[] = [vfsBrowserImagesAcceptor, vfsBrowserOtherAcceptor];
 
-let accessSyncStub: SinonStub;
-let existsSyncStub: SinonStub;
-let mkdirSyncStub: SinonStub;
-let readdirSyncStub: SinonStub;
-let readFileSyncStub: SinonStub;
-let unlinkSyncStub: SinonStub;
-let writeFileSyncStub: SinonStub;
-let mockedFS: IFs;
-
-export function initFSMocks(skip?: "readFile"[]): void {
-
-    mockedFS = createFsFromVolume(vol);
-    accessSyncStub = sinon.stub(fs, "accessSync").callsFake(mockedFS.accessSync);
-    existsSyncStub = sinon.stub(fs, "existsSync").callsFake(mockedFS.existsSync);
-    // @ts-ignore
-    mkdirSyncStub = sinon.stub(fs, "mkdirSync").callsFake(mockedFS.mkdirSync);
-    // @ts-ignore
-    readdirSyncStub = sinon.stub(fs, "readdirSync").callsFake(mockedFS.readdirSync);
-    if (skip && skip.includes("readFile")) {
-        // @ts-ignore
-        readFileSyncStub = sinon.stub(fs, "readFileSync").callsFake(mockedFS.readFileSync);
-    }
-    unlinkSyncStub = sinon.stub(fs, "unlinkSync").callsFake(mockedFS.unlinkSync);
-    // @ts-ignore
-    writeFileSyncStub = sinon.stub(fs, "writeFileSync").callsFake(mockedFS.writeFileSync);
-}
-
 export function restoreFSMocks(): void {
-
     vol.reset();
-    accessSyncStub.restore();
-    existsSyncStub.restore();
-    mkdirSyncStub.restore();
-    readdirSyncStub.restore();
-    readFileSyncStub?.restore();
-    unlinkSyncStub.restore();
-    writeFileSyncStub.restore();
 }

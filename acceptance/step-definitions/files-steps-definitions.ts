@@ -13,7 +13,6 @@ import { DirectoryListModel, FileListModel, FileModel } from "@app/web/model/fil
 import { BeforeAll, DataTable, Given, Then, When } from "@cucumber/cucumber";
 import { AxiosResponseHeaders } from "axios";
 import { isUUID } from "class-validator";
-import { expect } from "expect";
 import * as fs from "fs";
 
 let restClient: LSRSRestClient;

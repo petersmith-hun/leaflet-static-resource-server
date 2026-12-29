@@ -4,7 +4,7 @@ import FileManagementService from "@app/core/service/file-management-service";
 import FileUploader from "@app/core/service/upload/file-uploader";
 import PathUtility from "@app/core/service/upload/path-utility";
 import { uploadedFile1 } from "@testdata/dao";
-import { acceptorInfo1, acceptorInfo2, fileBuffer, fileInput, initFSMocks, restoreFSMocks } from "@testdata/service";
+import { acceptorInfo1, acceptorInfo2, fileBuffer, fileInput, restoreFSMocks } from "@testdata/service";
 import fs from "fs";
 import { vol } from "memfs";
 import sinon, { SinonStubbedInstance } from "sinon";
@@ -37,8 +37,6 @@ describe("Unit tests for FileManagementService", () => {
         });
         vol.writeFileSync("/tmp/storage/images/test_inaccessible.jpg", "");
         vol.chmodSync("/tmp/storage/images/test_inaccessible.jpg", 0o100);
-
-        initFSMocks(["readFile"]);
 
         fileUploader = sinon.createStubInstance(FileUploader);
         pathUtility = sinon.createStubInstance(PathUtility);

@@ -32,7 +32,7 @@ describe("Unit tests for ConfigurationProvider", () => {
 
             // then
             expect(result).not.toBeNull();
-            expect(result.uri).toBe("sqlite::memory:");
+            expect(result.uri).toBe("sqlite:///:memory:");
             expect(result.username).toBe("testuser");
             expect(result.password).toBe("testpass1");
             expect(result.logging).toBe(false);

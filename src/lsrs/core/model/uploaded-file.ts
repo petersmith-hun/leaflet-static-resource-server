@@ -44,17 +44,17 @@ export interface UploadedFileDescriptor extends UploadedFileCreateAttributes, Up
  */
 export class UploadedFile extends Model<UploadedFileDescriptor, UploadedFileCreateAttributes> implements UploadedFileDescriptor {
 
-    id!: number;
-    createdAt!: Date;
-    updatedAt!: Date;
-    enabled!: boolean;
+    declare id: number;
+    declare createdAt: Date;
+    declare updatedAt?: Optional<Date>;
+    declare enabled: boolean;
 
-    pathUUID!: string;
-    path!: string;
-    acceptedAs!: string;
-    storedFilename!: string;
-    originalFilename!: string;
-    description!: string;
+    declare pathUUID: string;
+    declare path: string;
+    declare acceptedAs: string;
+    declare storedFilename: string;
+    declare originalFilename: string;
+    declare description: string;
 }
 
 /**

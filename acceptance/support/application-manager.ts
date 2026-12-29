@@ -13,7 +13,9 @@ export default class ApplicationManager {
     private static readonly logger = new Logger<ILogObj>({
         name: "Cucumber | ApplicationManager",
         minLevel: LogLevel.debug,
-        hideLogPositionForProduction: true
+        stack: {
+            capture: "off"
+        }
     });
 
     private static started: boolean = false;
@@ -32,7 +34,7 @@ export default class ApplicationManager {
                 this.logger.info(`Starting application with environment=${process.env.NODE_ENV}...`);
 
                 this.started = true;
-                import("../../src/lsrs-main");
+                import("../../src/lsrs-main.ts");
 
                 setTimeout(() => {
                     this.prepareMockStorage();

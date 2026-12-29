@@ -71,7 +71,7 @@ export class FileIdentifier {
     readonly pathUUID: string;
 
     constructor(request: Request) {
-        this.pathUUID = request.params.pathUUID;
+        this.pathUUID = request.params.pathUUID as string;
     }
 }
 
@@ -83,7 +83,7 @@ export class BrowseRequest {
     readonly path: string[];
 
     constructor(request: Request) {
-        this.path = request.params?.path?.split("/") ?? [];
+        this.path = (request.params?.path as string[]) ?? [];
     }
 }
 

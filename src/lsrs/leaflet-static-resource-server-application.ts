@@ -2,7 +2,7 @@ import ConfigurationProvider, { configurationProvider } from "@app/core/config/c
 import LoggerFactory from "@app/helper/logger-factory";
 import ControllerRegistration, { controllerRegistration } from "@app/web/controller-registration";
 import { errorHandlerMiddleware, requestTrackingMiddleware } from "@app/web/utility/middleware";
-import { version } from "@package";
+import packageJson from "@package" with { type: "json" };
 import express, { Express, json } from "express";
 
 /**
@@ -36,7 +36,7 @@ export default class LeafletStaticResourceServerApplication {
             .use(serverConfig.contextPath, this.controllerRegistration.registerRoutes())
             .use(errorHandlerMiddleware)
             .listen(serverConfig.port, serverConfig.host, () => {
-                this.logger.info(`Leaflet Static Resource Server (v${version}) application is listening at http://${serverConfig.host}:${serverConfig.port}/`)
+                this.logger.info(`Leaflet Static Resource Server (v${packageJson.version}) application is listening at http://${serverConfig.host}:${serverConfig.port}/`)
             });
     }
 }

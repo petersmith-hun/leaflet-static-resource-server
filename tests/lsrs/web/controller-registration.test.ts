@@ -5,8 +5,9 @@ import ActuatorController from "@app/web/controller/actuator-controller";
 import { ControllerType } from "@app/web/controller/controller";
 import FilesController from "@app/web/controller/files-controller";
 import { ParameterizedMappingHelper, ParameterlessMappingHelper } from "@app/web/utility/mapping-helper";
-import express from "express";
 import sinon, { SinonStub, SinonStubbedInstance } from "sinon";
+
+vi.mock("express", () => ({ Router: () => new RouterStub() }));
 
 describe("Unit tests for ControllerRegistration", () => {
 
@@ -33,8 +34,6 @@ describe("Unit tests for ControllerRegistration", () => {
         it("should register routes in Express", async () => {
 
             // given
-            // @ts-ignore
-            sinon.replace(express, "Router", sinon.fake(() => new RouterStub()));
             const parameterlessHelperStub = sinon.stub(ParameterlessMappingHelper.prototype, "register").returnsArg(0);
             const parameterizedHelperStub = sinon.stub(ParameterizedMappingHelper.prototype, "register").returnsArg(0);
 
@@ -52,7 +51,7 @@ describe("Unit tests for ControllerRegistration", () => {
             await _assertRegistration(result, "put", "/files", "/:pathUUID", filesControllerMock.updateFileMetaInfo);
             await _assertRegistration(result, "delete", "/files", "/:pathUUID", filesControllerMock.deleteFile);
             await _assertRegistration(result, "get", "/files", "/:pathUUID/:storedFilename", filesControllerMock.download, 1);
-            await _assertRegistration(result, "get", "/files", ["/browse", "/browse/:path([A-Za-z0-9_-]*)"], filesControllerMock.browse);
+            await _assertRegistration(result, "get", "/files", ["/browse", "/browse/*path"], filesControllerMock.browse);
 
             parameterlessHelperStub.restore();
             parameterizedHelperStub.restore();

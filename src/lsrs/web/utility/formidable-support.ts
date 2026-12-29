@@ -1,7 +1,7 @@
 import { HttpStatus } from "@app/web/model/common";
 import { NextFunction, Request, Response } from "express";
 import formidable, { Part } from "formidable";
-import IncomingForm from "formidable/Formidable";
+import IncomingForm from "formidable/Formidable.js";
 import { Writable } from "stream";
 
 /**
@@ -95,6 +95,10 @@ function handleErrorResponse(response: Response, error: any) {
 }
 
 function populateRequestBody(fields: formidable.Fields, files: formidable.Files, request: Request, fileUploadWritable: FileUploadWritable) {
+
+    if (request.body === undefined) {
+        request.body = {}
+    }
 
     const inputFile = files.inputFile?.pop();
 

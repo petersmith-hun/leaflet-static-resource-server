@@ -58,7 +58,7 @@ export default class ControllerRegistration {
             .get(auth(Scope.READ_FILES), simple.register(() => filesController.getUploadedFiles()))
             .post(auth(Scope.WRITE_FILES), formidableUploadMiddleware, upload.register((uploadRequest) => filesController.uploadFile(uploadRequest)));
 
-        filesRouter.route(["/browse", "/browse/:path([A-Za-z0-9_-]*)"])
+        filesRouter.route(["/browse", "/browse/*path"])
             .get(auth(Scope.READ_FILES), browser.register(browse => filesController.browse(browse)))
 
         filesRouter.route("/directories")

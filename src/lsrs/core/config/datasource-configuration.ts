@@ -28,7 +28,10 @@ export default class DatasourceConfiguration implements Configuration {
         this.sequelize = new Sequelize(this.datasourceConfig.uri, {
             username: this.datasourceConfig.username,
             password: this.datasourceConfig.password,
-            logging: this.datasourceConfig.logging
+            logging: this.datasourceConfig.logging,
+            dialectOptions: {
+                allowPublicKeyRetrieval: true
+            }
         });
 
         await this.checkConnection();

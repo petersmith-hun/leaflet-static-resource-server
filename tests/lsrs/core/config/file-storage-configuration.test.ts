@@ -1,6 +1,6 @@
 import ConfigurationProvider from "@app/core/config/configuration-provider";
 import FileStorageConfiguration from "@app/core/config/file-storage-configuration";
-import { fileBuffer, initFSMocks, restoreFSMocks } from "@testdata/service";
+import { fileBuffer, restoreFSMocks } from "@testdata/service";
 import fs from "fs";
 import { vol } from "memfs";
 
@@ -24,7 +24,6 @@ describe("Unit tests for FileStorageConfiguration", () => {
             vol.fromNestedJSON({
                 "/tmp": {}
             });
-            initFSMocks();
 
             // when
             fileStorageConfiguration.init();
@@ -48,7 +47,6 @@ describe("Unit tests for FileStorageConfiguration", () => {
                     "files": {}
                 }
             });
-            initFSMocks();
 
             // when
             fileStorageConfiguration.init();
